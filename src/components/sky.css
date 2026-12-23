@@ -1,0 +1,3 @@
+.sky { width: 100%; height: 100%; overflow: visible; }
+.sky-sun { transition: transform 900ms var(--spring); }
+[data-motion='reduced'] .sky-sun { transition: none; }

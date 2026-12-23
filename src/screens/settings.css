@@ -1,0 +1,10 @@
+/* Sheets run edge to edge so the controls get the width they need at 320px. */
+.set > .card { margin: 0 calc(-1 * var(--gutter)); }
+.set-switches > * + * { border-top: 1px solid var(--line); }
+.set-switches .switch { padding: 8px 0; }
+/* Kept in the page so screen readers hear changes, but taking no space while empty. */
+.set-status:empty { position: absolute; }
+.set-bullets { display: grid; gap: 6px; }
+.set-bullets li { padding-left: 16px; border-left: 4px solid var(--line); }
+.set-foot { color: var(--muted); }
+.set-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: 20px; }

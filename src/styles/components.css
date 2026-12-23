@@ -1,0 +1,85 @@
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--control); padding: 12px 22px; border: 0; border-radius: 999px;
+  font-weight: 600; line-height: 1.2; text-align: center; text-wrap: balance; text-decoration: none;
+  transition: transform var(--t) var(--spring), background-color 160ms;
+}
+.btn:active { transform: scale(0.97); }
+.btn[disabled] { opacity: 0.5; cursor: default; transform: none; }
+.btn-main { background: var(--main); color: var(--on-main); }
+.btn-quiet { background: var(--quiet); color: var(--ink); }
+.card .btn-quiet, .sheet .btn-quiet { background: var(--quiet-on-sheet); }
+.panel .btn-quiet { background: var(--sheet); }
+.btn-plain { background: transparent; color: var(--ink); padding-inline: 12px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+.btn-big { min-height: 60px; font-size: var(--lead); }
+.btn-wide { width: 100%; }
+.btn-icon { width: 48px; min-height: 48px; padding: 0; flex: none; }
+
+/* Segmented control: real radios, a thumb that slides behind them. */
+.seg { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 26px; background: var(--quiet); }
+.card .seg, .sheet .seg { background: var(--quiet-on-sheet); }
+.seg-thumb { position: absolute; inset-block: 4px; left: 4px; border-radius: 22px; background: var(--selected); transition: transform var(--t) var(--spring); }
+.seg label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 6px 8px; border-radius: 22px; text-align: center; line-height: 1.15; font-weight: 500; text-wrap: balance; cursor: pointer; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label:has(input:checked) { color: var(--on-selected); font-weight: 600; }
+.seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Bottom sheet, on the native dialog element. */
+.sheet {
+  width: 100%; max-width: 480px; max-height: 88dvh; margin: auto auto 0; padding: 12px var(--gutter) calc(24px + var(--safe-bottom));
+  border: 0; border-radius: var(--round-sheet) var(--round-sheet) 0 0; background: var(--sheet); color: var(--ink); overflow-y: auto;
+  transform: translateY(100%); transition: transform var(--t) var(--spring), overlay var(--t) allow-discrete, display var(--t) allow-discrete;
+}
+.sheet[open] { transform: none; }
+@starting-style { .sheet[open] { transform: translateY(100%); } }
+.sheet::backdrop { background: rgb(18 48 63 / 0.45); }
+.sheet-head { position: sticky; top: -12px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 12px; margin-bottom: 4px; background: var(--sheet); }
+
+/* Stepper */
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper output { min-width: 3.5ch; text-align: center; font: 400 1.5rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+
+/* Switch */
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; cursor: pointer; }
+.switch input { appearance: none; flex: none; width: 60px; height: 36px; margin: 0; border-radius: 18px; background: var(--edge); position: relative; cursor: pointer; transition: background-color 200ms; }
+.switch input::after { content: ''; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--sheet); transition: transform var(--t) var(--spring); }
+.switch input:checked { background: var(--main); }
+.switch input:checked::after { transform: translateX(24px); background: var(--sun); }
+[data-theme='evening'] .switch input:checked::after { background: var(--on-main); }
+
+/* Chips for filters */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 22px; background: var(--quiet); font-weight: 500; }
+.card .chip, .sheet .chip { background: var(--quiet-on-sheet); }
+.chip[aria-pressed='true'] { background: var(--selected); color: var(--on-selected); font-weight: 600; }
+
+/* Fields */
+.field { display: grid; gap: 6px; font-weight: 500; }
+.field input, .field textarea, .field select { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--edge); border-radius: 14px; background: var(--sheet); font-weight: 400; }
+
+/* Safety: icon, heading, its own bordered layout. Never coral. */
+.safety { display: grid; grid-template-columns: 32px 1fr; gap: 4px 12px; padding: 18px; border: 2px solid var(--ink); border-radius: var(--round); background: var(--sheet); }
+.safety > svg { margin-top: 2px; }
+.safety > :not(svg) { grid-column: 2; }
+
+/* Tab bar */
+.tabs { position: fixed; inset: auto 0 0; z-index: 5; background: var(--sheet); padding-bottom: var(--safe-bottom); }
+.tabs ul { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 480px; margin: 0 auto; }
+.tabs a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: var(--tabbar); text-decoration: none; font-weight: 500; color: var(--muted); }
+.tabs a[aria-current='page'] { color: var(--ink); font-weight: 600; }
+.tabs .tab-mark { display: grid; place-items: center; width: 56px; height: 32px; border-radius: 16px; transition: background-color 200ms; }
+.tabs a[aria-current='page'] .tab-mark { background: var(--selected); color: var(--on-selected); }
+
+/* Figure */
+.figure { position: relative; }
+.figure > svg, .figure-pair svg { width: 100%; height: auto; overflow: visible; }
+/* The mat is white by day, so on a white sheet the figure brings its own patch of sky. */
+.card .figure > svg, .card .figure-pair svg { background: var(--sky); border-radius: var(--round); overflow: hidden; }
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.figure-pair figcaption { text-align: center; }
+.figure-say { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: var(--lead); font-weight: 600; }
+
+/* Update prompt sits just above the tab bar. */
+.update { position: fixed; z-index: 6; left: 50%; bottom: calc(var(--tabbar) + var(--safe-bottom) + 12px); translate: -50% 0; width: min(440px, 100% - 24px); display: flex; align-items: center; gap: 8px; padding: 10px 10px 10px 22px; border-radius: 999px; background: var(--selected); color: var(--on-selected); }
+.update .btn-plain { color: inherit; }

@@ -1,0 +1,9 @@
+.lib-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lib-count { min-height: 48px; }
+#lib-results { scroll-margin-top: 16px; }
+.lib-detail .figure-say .btn { flex: none; }
+.lib-detail .page-head h1 { font-size: 2.5rem; }
+.lib-cues { display: grid; gap: 10px; padding-left: 1.2em; list-style: disc; }
+.lib-facts { display: grid; }
+.lib-facts > div { padding: 12px 0; border-top: 2px solid var(--line); }
+.lib-facts dt { font-weight: 600; }

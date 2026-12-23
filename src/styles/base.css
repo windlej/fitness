@@ -1,0 +1,46 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--sky); }
+body {
+  margin: 0; background: var(--sky); color: var(--ink);
+  font: 400 var(--body)/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+#root { min-height: 100dvh; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, figure, fieldset, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+legend { padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+h1, h2, h3 { font-weight: 400; text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1:focus { outline: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.display { font: 400 var(--display)/1.02 var(--serif); letter-spacing: -0.025em; }
+.title { font: 400 var(--title)/1.12 var(--serif); letter-spacing: -0.015em; }
+.subtitle { font: 400 var(--subtitle)/1.2 var(--serif); letter-spacing: -0.01em; }
+.lead { font-size: var(--lead); line-height: 1.45; }
+.muted { color: var(--muted); }
+.strong { font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Page: one centered phone-width column. */
+.page { max-width: 480px; margin: 0 auto; padding: calc(var(--safe-top) + 20px) var(--gutter) calc(var(--tabbar) + var(--safe-bottom) + 32px); }
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.stack { display: grid; gap: 16px; }
+.stack-s { display: grid; gap: 8px; }
+.stack-l { display: grid; gap: 28px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1; min-width: 0; }
+
+.card { background: var(--sheet); border-radius: var(--round-sheet); padding: 24px var(--gutter); }
+.panel { background: var(--quiet-on-sheet); border-radius: var(--round); padding: 16px; }
+
+@media (prefers-reduced-motion: reduce) { :root { --t: 1ms; } }

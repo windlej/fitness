@@ -1,0 +1,699 @@
+[
+  {
+    "id": "diaphragmatic-breathing",
+    "name": "Belly breathing",
+    "muscles": ["deep-core", "pelvic-floor"],
+    "pattern": "breath",
+    "equipment": ["mat"],
+    "position": "lying-back",
+    "cues": [
+      "Knees bent, hands on lower ribs",
+      "Breathe into your ribs and belly",
+      "Breathe out slowly, gently lift pelvic floor"
+    ],
+    "breathing": "In through your nose, out slowly through your mouth. Never hold your breath.",
+    "mistake": "Lifting your shoulders or forcing the breath.",
+    "easier": {
+      "name": "Small easy breaths",
+      "how": "Breathe at your own pace and simply let your pelvic floor relax.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": null,
+    "dose": {
+      "sets": 1,
+      "reps": 6,
+      "restSeconds": 30
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "breathe",
+    "formChecked": true,
+    "video": null
+  },
+  {
+    "id": "heel-slide",
+    "name": "Heel slide",
+    "muscles": ["deep-core", "pelvic-floor"],
+    "pattern": "core",
+    "equipment": ["mat"],
+    "position": "lying-back",
+    "cues": [
+      "Keep your pelvis still and heavy",
+      "Slide one heel away slowly",
+      "Drag it back the same way"
+    ],
+    "breathing": "Breathe out as the heel slides away. Breathe in as it returns. Never hold it.",
+    "mistake": "Letting your lower back arch or hips rock.",
+    "easier": {
+      "name": "Short heel slide",
+      "how": "Slide only part of the way, then bring it back.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Hovering heel",
+      "how": "Lift the heel just off the floor as you slide.",
+      "impact": false,
+      "coreLoad": "medium"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "heel-slide",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "dead-bug",
+    "name": "Dead bug",
+    "muscles": ["deep-core", "obliques"],
+    "pattern": "core",
+    "equipment": ["mat"],
+    "position": "lying-back",
+    "cues": [
+      "Start with knees over hips",
+      "Lower opposite arm and leg slowly",
+      "Keep your lower back gently still"
+    ],
+    "breathing": "Breathe out as you reach away. Breathe in as you return. Never hold it.",
+    "mistake": "Reaching so far that your back arches or belly domes.",
+    "easier": {
+      "name": "Feet-down dead bug",
+      "how": "Keep feet on the floor. Tap one heel forward and move the opposite arm.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Long-leg dead bug",
+      "how": "Straighten the leg fully as you lower it.",
+      "impact": false,
+      "coreLoad": "high"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "medium",
+    "figure": "dead-bug",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "bird-dog",
+    "name": "Bird dog",
+    "muscles": ["deep-core", "glutes", "lower-back", "shoulders"],
+    "pattern": "core",
+    "equipment": ["mat"],
+    "position": "hands-knees",
+    "cues": [
+      "Hands under shoulders, knees under hips",
+      "Reach opposite arm and leg long",
+      "Keep your hips level"
+    ],
+    "breathing": "Breathe out as you reach. Breathe in as you return. Never hold it.",
+    "mistake": "Lifting the leg so high that your back sags.",
+    "easier": {
+      "name": "Legs only",
+      "how": "Keep both hands down and slide one foot back.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Bird dog with pause",
+      "how": "Hold the long reach for three slow breaths out.",
+      "impact": false,
+      "coreLoad": "medium"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "medium",
+    "figure": "birddog",
+    "formChecked": true,
+    "video": null
+  },
+  {
+    "id": "side-plank-knees",
+    "name": "Side plank from knees",
+    "muscles": ["obliques", "deep-core", "shoulders", "glutes"],
+    "pattern": "core",
+    "equipment": ["mat"],
+    "position": "side",
+    "cues": [
+      "Elbow under shoulder, knees bent",
+      "Lift hips into one long line",
+      "Press the floor away"
+    ],
+    "breathing": "Keep breathing slowly all through the hold. Never hold your breath.",
+    "mistake": "Letting hips drop back or holding your breath.",
+    "easier": {
+      "name": "Low hip lift",
+      "how": "Lift your hips only a little, then rest them down.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Straight-leg side plank",
+      "how": "Straighten your legs and lift from your feet.",
+      "impact": false,
+      "coreLoad": "high"
+    },
+    "dose": {
+      "sets": 2,
+      "seconds": 10,
+      "restSeconds": 45
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "medium",
+    "figure": "side-plank",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "hip-hinge",
+    "name": "Hip hinge",
+    "muscles": ["glutes", "hamstrings", "lower-back"],
+    "pattern": "hinge",
+    "equipment": ["none"],
+    "position": "standing",
+    "cues": [
+      "Soft knees, feet hip width",
+      "Send your hips back",
+      "Push through heels to stand tall"
+    ],
+    "breathing": "Breathe in as you tip forward. Breathe out as you stand. Never hold it.",
+    "mistake": "Rounding your back or turning it into a squat.",
+    "easier": {
+      "name": "Short hinge",
+      "how": "Tip forward only a little. A wall behind you helps.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Slow hinge with pause",
+      "how": "Take three seconds down and pause before standing.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "hinge",
+    "formChecked": true,
+    "video": null
+  },
+  {
+    "id": "wall-angel",
+    "name": "Wall angel",
+    "muscles": ["upper-back", "shoulders"],
+    "pattern": "pull",
+    "equipment": ["wall"],
+    "position": "standing",
+    "cues": [
+      "Back to the wall, knees soft",
+      "Slide your arms up slowly",
+      "Keep ribs down, shoulders away from ears"
+    ],
+    "breathing": "Breathe out as arms slide up. Breathe in as they lower. Never hold it.",
+    "mistake": "Arching your back to get your arms higher.",
+    "easier": {
+      "name": "Half wall angel",
+      "how": "Slide only to shoulder height. Arms can leave the wall.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Slow wall angel",
+      "how": "Take four seconds up and four seconds down.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 30
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "wall-angel",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "prone-w-raise",
+    "name": "Prone W raise",
+    "muscles": ["upper-back", "shoulders"],
+    "pattern": "pull",
+    "equipment": ["mat"],
+    "position": "lying-front",
+    "cues": [
+      "Only if lying face down feels comfortable",
+      "Bend elbows into a W shape",
+      "Lift hands by squeezing shoulder blades"
+    ],
+    "breathing": "Breathe out as you lift. Breathe in as you lower. Never hold it.",
+    "mistake": "Lifting your chest or craning your neck.",
+    "easier": {
+      "name": "Small W lift",
+      "how": "Lift your hands just off the floor.",
+      "range": 0.4,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "W raise with hold",
+      "how": "Hold the top for two slow breaths.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "prone-w",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "band-row",
+    "name": "Band row",
+    "muscles": ["upper-back", "arms"],
+    "pattern": "pull",
+    "equipment": ["band"],
+    "position": "standing",
+    "cues": [
+      "Anchor the band safely, stand tall",
+      "Pull elbows back past your ribs",
+      "Squeeze shoulder blades, then ease forward"
+    ],
+    "breathing": "Breathe out as you pull. Breathe in as you release. Never hold it.",
+    "mistake": "Shrugging your shoulders or leaning back.",
+    "easier": {
+      "name": "Light band row",
+      "how": "Stand closer so the band is looser, and pull partway.",
+      "range": 0.6,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Stronger band row",
+      "how": "Step back or use a stronger band.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "band-row",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute bridge",
+    "muscles": ["glutes", "hamstrings", "pelvic-floor"],
+    "pattern": "hinge",
+    "equipment": ["mat"],
+    "position": "lying-back",
+    "cues": [
+      "Feet flat, close to your hips",
+      "Press through heels and lift hips",
+      "Lower slowly, one smooth line"
+    ],
+    "breathing": "Breathe out as you lift. Breathe in as you lower. Never hold it.",
+    "mistake": "Lifting so high that your lower back arches.",
+    "easier": {
+      "name": "Half-height bridge",
+      "how": "Lift your hips only halfway.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Bridge with march",
+      "how": "Hold the lift and raise one heel at a time.",
+      "impact": false,
+      "coreLoad": "medium"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "bridge",
+    "formChecked": true,
+    "video": null
+  },
+  {
+    "id": "sit-to-stand",
+    "name": "Sit to stand",
+    "muscles": ["quads", "glutes"],
+    "pattern": "squat",
+    "equipment": ["chair"],
+    "position": "seated",
+    "cues": [
+      "Sit near the front, feet flat",
+      "Lean forward, press the floor away",
+      "Sit back down slowly"
+    ],
+    "breathing": "Breathe out as you stand. Breathe in as you sit. Never hold it.",
+    "mistake": "Dropping into the chair or letting knees cave in.",
+    "easier": {
+      "name": "Higher seat",
+      "how": "Add a firm cushion and use your hands if you like.",
+      "range": 0.6,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Slow sit",
+      "how": "Take three seconds to sit and only touch the seat.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "sit",
+    "formChecked": true,
+    "video": null
+  },
+  {
+    "id": "squat",
+    "name": "Squat",
+    "muscles": ["quads", "glutes", "hamstrings"],
+    "pattern": "squat",
+    "equipment": ["none"],
+    "position": "standing",
+    "cues": [
+      "Feet a bit wider than hips",
+      "Sit back and down, chest lifted",
+      "Press through your whole foot to stand"
+    ],
+    "breathing": "Breathe in as you lower. Breathe out as you stand. Never hold it.",
+    "mistake": "Knees caving in or heels lifting.",
+    "easier": {
+      "name": "Small squat",
+      "how": "Bend only a little. Hold a counter for balance.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Squat with pause",
+      "how": "Pause at the bottom for one breath out.",
+      "impact": false,
+      "coreLoad": "medium"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "squat",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "supported-split-squat",
+    "name": "Supported split squat",
+    "muscles": ["quads", "glutes"],
+    "pattern": "lunge",
+    "equipment": ["chair"],
+    "position": "standing",
+    "cues": [
+      "Hold a chair, one foot back",
+      "Drop your back knee straight down",
+      "Press through the front foot to rise"
+    ],
+    "breathing": "Breathe in as you lower. Breathe out as you rise. Never hold it.",
+    "mistake": "Front knee rolling inward or leaning far forward.",
+    "easier": {
+      "name": "Shallow split squat",
+      "how": "Lower only a few inches.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Free split squat",
+      "how": "Let go of the chair when you feel steady.",
+      "impact": false,
+      "coreLoad": "medium"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "split-squat",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "step-up",
+    "name": "Step-up",
+    "muscles": ["quads", "glutes", "calves"],
+    "pattern": "lunge",
+    "equipment": ["step", "wall"],
+    "position": "standing",
+    "cues": [
+      "Whole foot on a low, steady step",
+      "Press down to stand up tall",
+      "Step back down softly"
+    ],
+    "breathing": "Breathe out as you step up. Breathe in as you step down. Never hold it.",
+    "mistake": "Pushing off the back foot or letting the knee cave.",
+    "easier": {
+      "name": "Low step-up",
+      "how": "Use a lower step and hold the wall or rail.",
+      "range": 0.6,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Slow lower",
+      "how": "Take three seconds to step back down.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "step-up",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "calf-raise",
+    "name": "Calf raise",
+    "muscles": ["calves"],
+    "pattern": "calf",
+    "equipment": ["wall"],
+    "position": "standing",
+    "cues": [
+      "Fingertips on the wall, stand tall",
+      "Rise onto the balls of your feet",
+      "Lower your heels slowly"
+    ],
+    "breathing": "Breathe out as you rise. Breathe in as you lower. Never hold it.",
+    "mistake": "Rolling out onto the little toes.",
+    "easier": {
+      "name": "Small calf raise",
+      "how": "Lift your heels just a little.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Slow calf raise",
+      "how": "Hold the top, then lower for three seconds.",
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 10,
+      "restSeconds": 30
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "calf-raise",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "wall-push-up",
+    "name": "Wall push-up",
+    "muscles": ["chest", "shoulders", "arms"],
+    "pattern": "push",
+    "equipment": ["wall"],
+    "position": "standing",
+    "cues": [
+      "Hands on the wall at chest height",
+      "Bring your chest toward the wall",
+      "Press away, body in one line"
+    ],
+    "breathing": "Breathe in toward the wall. Breathe out as you press away. Never hold it.",
+    "mistake": "Hips sagging or head poking forward.",
+    "easier": {
+      "name": "Close wall push-up",
+      "how": "Stand closer to the wall and bend less.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Farther from the wall",
+      "how": "Step your feet farther back.",
+      "impact": false,
+      "coreLoad": "medium"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 8,
+      "restSeconds": 45
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "low",
+    "figure": "wall-push-up",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "incline-push-up",
+    "name": "Incline push-up",
+    "muscles": ["chest", "shoulders", "arms", "deep-core"],
+    "pattern": "push",
+    "equipment": ["counter"],
+    "position": "standing",
+    "cues": [
+      "Hands on a sturdy, fixed counter",
+      "Lower chest, elbows angled back",
+      "Press up, body in one line"
+    ],
+    "breathing": "Breathe in as you lower. Breathe out as you press. Never hold it.",
+    "mistake": "Belly sagging or doming. Move your hands higher.",
+    "easier": {
+      "name": "Higher, smaller push-up",
+      "how": "Stand more upright and bend only partway.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Lower incline push-up",
+      "how": "Use a lower, sturdy surface that cannot slide.",
+      "impact": false,
+      "coreLoad": "high"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 60
+    },
+    "perSide": false,
+    "impact": false,
+    "coreLoad": "medium",
+    "figure": "incline-push-up",
+    "formChecked": false,
+    "video": null
+  },
+  {
+    "id": "incline-shoulder-tap",
+    "name": "Incline shoulder tap",
+    "muscles": ["shoulders", "deep-core", "obliques", "arms"],
+    "pattern": "push",
+    "equipment": ["counter"],
+    "position": "standing",
+    "cues": [
+      "Hands on the counter, feet wide",
+      "Tap one hand to opposite shoulder",
+      "Keep your hips quiet"
+    ],
+    "breathing": "Breathe out with each tap. Breathe in as the hand returns. Never hold it.",
+    "mistake": "Hips swaying, belly doming or holding your breath.",
+    "easier": {
+      "name": "Upright hand lift",
+      "how": "Stand closer to upright and just lift one hand a little.",
+      "range": 0.5,
+      "impact": false,
+      "coreLoad": "low"
+    },
+    "harder": {
+      "name": "Low incline tap",
+      "how": "Use a lower, sturdy surface that cannot slide.",
+      "impact": false,
+      "coreLoad": "high"
+    },
+    "dose": {
+      "sets": 2,
+      "reps": 6,
+      "restSeconds": 45
+    },
+    "perSide": true,
+    "impact": false,
+    "coreLoad": "medium",
+    "figure": "shoulder-tap",
+    "formChecked": false,
+    "video": null
+  }
+]

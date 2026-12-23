@@ -1,0 +1,7 @@
+.ex-list > li + li { border-top: 2px solid var(--line); }
+.ex-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 96px; padding: 12px 0; border: 0; background: none; text-align: left; text-decoration: none; }
+.ex-thumb { flex: none; width: 84px; height: 72px; }
+.ex-thumb svg { width: 100%; height: 100%; }
+.ex-words { display: grid; gap: 2px; min-width: 0; line-height: 1.35; }
+/* On a white sheet the figure gets its own patch of sky, or its mat would disappear. */
+.sheet .ex-thumb { border-radius: 16px; background: var(--sky); padding: 4px; }

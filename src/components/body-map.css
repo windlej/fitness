@@ -1,0 +1,9 @@
+.bm { display: grid; gap: 20px; }
+.bm-svg { width: 206px; max-width: 100%; height: auto; margin: 0 auto; }
+.bm-body { fill: var(--quiet-on-sheet); }
+.bm-area { cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.bm-hit { fill: transparent; stroke: transparent; stroke-width: 16; pointer-events: all; }
+.bm-pad { fill: var(--line); stroke: transparent; stroke-width: 2.5; transition: fill 160ms; }
+.bm-area:hover .bm-pad { stroke: var(--ink); }
+.bm-area[aria-pressed='true'] .bm-pad { fill: var(--selected); stroke: var(--ink); }
+.bm-area:focus-visible .bm-pad { stroke: var(--focus); stroke-width: 4; stroke-dasharray: 6 4; }

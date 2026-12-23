@@ -1,0 +1,19 @@
+/* Sky fills the screen; the sheet rises over the near hill. */
+.today { display: flex; flex-direction: column; min-height: 100dvh; max-width: 480px; margin: 0 auto; padding: calc(var(--safe-top) + 20px) 0 calc(var(--tabbar) + var(--safe-bottom)); }
+.today-head { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 0 var(--gutter); }
+.today-sky { flex: 1 1 170px; min-height: 150px; max-height: 300px; margin-top: -8px; }
+.today-card { position: relative; margin-top: -36px; border-radius: var(--round-sheet) var(--round-sheet) 0 0; }
+.today-notice { margin: 0; border-radius: 0; border-top: 2px solid var(--quiet-on-sheet); }
+.today-changes { display: grid; gap: 6px; }
+.today-changes li { padding-left: 16px; border-left: 4px solid var(--sun); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); padding-top: 8px; }
+.week li { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: 16px; font-weight: 500; color: var(--muted); }
+.week li[aria-current] { background: var(--quiet-on-sheet); color: var(--ink); font-weight: 600; }
+
+/* On wide screens the hills spill past the column (the sky's overflow is visible). */
+@media (min-width: 600px) {
+  .today-card, .today-notice { border-radius: var(--round-sheet); }
+  .today-notice { margin-top: 12px; border: 0; }
+  .today-card { margin-bottom: 24px; }
+  .today-sky { margin-top: 20px; }
+}

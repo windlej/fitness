@@ -1,0 +1,24 @@
+/* The suns sit on the sky; the sheet rises over the near hill, as on Today. */
+.prog { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(var(--tabbar) + var(--safe-bottom)); }
+.prog-sky { margin: 0 calc(-1 * var(--gutter)); }
+.prog-suns { display: flex; flex-wrap: wrap-reverse; align-items: center; align-content: flex-start; gap: 8px; min-height: 40px; padding: 0 var(--gutter); }
+.prog-sun { width: 22px; height: 22px; border-radius: 50%; background: var(--sun); }
+.prog-sun-ten { width: 36px; height: 36px; }
+.prog-key { padding: 8px var(--gutter) 0; }
+.prog-hills { display: block; width: 100%; height: 84px; margin-top: 4px; }
+.prog-sheet { position: relative; flex: 1; display: grid; gap: 36px; align-content: start; margin: -14px calc(-1 * var(--gutter)) 0; border-radius: var(--round-sheet) var(--round-sheet) 0 0; }
+
+.prog-list > li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.prog-list > li:first-child { border-top: 0; padding-top: 0; }
+.prog-row { display: grid; gap: 2px; }
+.prog-note { white-space: pre-wrap; }
+
+.prog-session summary { display: flex; align-items: center; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; }
+.prog-session summary::-webkit-details-marker { display: none; }
+.prog-session summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--t) var(--spring); }
+.prog-session[open] summary::after { rotate: 225deg; }
+.prog-meta { display: block; }
+.prog-moves { display: grid; gap: 10px; margin-top: 12px; padding-left: 16px; border-left: 4px solid var(--line); }
+.prog-moves li { display: grid; }
+
+.prog-preview { max-height: 38dvh; margin: 0; overflow: auto; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }

@@ -1,0 +1,74 @@
+/* Daylight tokens. Color roles come straight from the brief; nothing else in the app names a hex value. */
+:root {
+  --sky: #d3e9f7;
+  --sheet: #ffffff;
+  --ink: #12303f;
+  --muted: #3b5767;
+  --main: #12303f;
+  --on-main: #ffffff;
+  --sun: #ffc64a;
+  --selected: #ffd982;
+  --on-selected: #12303f;
+  --hill-near: #2f6f55;
+  --hill-mid: #4f957a;
+  --hill-far: #9ccbad;
+  --hill-text: #6fb092;
+  --on-hill: #12303f;
+  /* Quiet surfaces: one for the sky, one for sheets, so they never vanish into what is behind them. */
+  --quiet: #e6f1f8;
+  --quiet-on-sheet: #e6f1f8;
+  --line: #b9d0de;
+  /* Outlines of controls: at least 3:1 against sheets. --line is for quiet dividers only. */
+  --edge: #5d8093;
+  /* Effort. Only the figure's working muscle and counted reps may use this. */
+  --effort: #f4694c;
+  --figure-far: #5d8093;
+  --figure-mat: #ffffff;
+  --focus: #12303f;
+
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Figtree Variable', system-ui, sans-serif;
+  --display: clamp(2.75rem, 12vw, 3.625rem);
+  --title: 2rem;
+  --subtitle: 1.5rem;
+  --lead: 1.125rem;
+  --body: 1rem;
+
+  --gutter: 20px;
+  --round-sheet: 32px;
+  --round: 20px;
+  --control: 52px;
+  --tabbar: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+
+  /* A soft spring. CSS transitions retarget mid-flight, so every move stays interruptible. */
+  --spring: linear(0, 0.05 5%, 0.18 11%, 0.42 20%, 0.66 30%, 0.83 40%, 0.93 50%, 0.985 60%, 1.008 70%, 1.01 80%, 1.003 90%, 1);
+  --t: 520ms;
+  color-scheme: light;
+}
+:root[data-theme='evening'] {
+  --sky: #1c2f4a;
+  --sheet: #2d4363;
+  --ink: #f2f6fa;
+  --muted: #c3d1e0;
+  --main: #f7e3b0;
+  --on-main: #1c2f4a;
+  --sun: #f7e3b0;
+  --selected: #f7e3b0;
+  --on-selected: #1c2f4a;
+  --hill-near: #183640;
+  --hill-mid: #24474f;
+  --hill-far: #2f5a63;
+  --hill-text: #24474f;
+  --on-hill: #f2f6fa;
+  --quiet: #2d4363;
+  --quiet-on-sheet: #1c2f4a;
+  --line: #4d6687;
+  --edge: #8fa6bf;
+  --figure-far: #8fa6bf;
+  --figure-mat: #4d6687;
+  --focus: #f7e3b0;
+  color-scheme: dark;
+}
+:root[data-motion='reduced'] { --t: 1ms; }

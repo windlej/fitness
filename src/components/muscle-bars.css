@@ -1,0 +1,9 @@
+.mbars { display: grid; gap: 12px; }
+.mbars-list { display: grid; gap: 14px; }
+.mbars-list li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; }
+.mbars-name { min-width: 0; font-weight: 500; }
+.mbars-count { color: var(--muted); white-space: nowrap; }
+.mbars-bar { grid-column: 1 / -1; min-width: 12px; height: 12px; border-radius: 6px; background: var(--hill-mid); }
+/* The evening hill colour nearly matches the sheet, so lift it with ink to keep the bars visible. */
+:root[data-theme='evening'] .mbars-bar { background: color-mix(in srgb, var(--hill-mid), var(--ink) 45%); }
+.mbars-rest { color: var(--muted); }

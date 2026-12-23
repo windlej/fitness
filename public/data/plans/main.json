@@ -1,0 +1,1046 @@
+{
+  "schemaVersion": 1,
+  "id": "main",
+  "name": "Steady ground",
+  "version": 1,
+  "changeNote": "Your first plan. Start gently and go at your own pace.",
+  "startPhaseId": "foundation",
+  "phases": [
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "focus": "Breathing, gentle deep core, back, glutes and legs",
+      "status": "published",
+      "weeks": 4,
+      "sessions": [
+        {
+          "id": "foundation-a",
+          "title": "Breath and bridge",
+          "focus": "Breath, hips and core",
+          "day": 0,
+          "minutes": 15,
+          "items": [
+            {
+              "id": "fa-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 5,
+              "restSeconds": 30
+            },
+            {
+              "id": "fa-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": true,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 30
+            },
+            {
+              "id": "fa-birddog",
+              "exerciseId": "bird-dog",
+              "essential": true,
+              "sets": 2,
+              "reps": 5,
+              "restSeconds": 30
+            },
+            {
+              "id": "fa-sit",
+              "exerciseId": "sit-to-stand",
+              "essential": false,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "fa-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": false,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "foundation-b",
+          "title": "Hinge and reach",
+          "focus": "Breath, hips and back",
+          "day": 2,
+          "minutes": 16,
+          "items": [
+            {
+              "id": "fb-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 5,
+              "restSeconds": 30
+            },
+            {
+              "id": "fb-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "fb-birddog",
+              "exerciseId": "bird-dog",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 45
+            },
+            {
+              "id": "fb-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "fb-sit",
+              "exerciseId": "sit-to-stand",
+              "essential": false,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "foundation-c",
+          "title": "Stand and steady",
+          "focus": "Breath, legs and core",
+          "day": 4,
+          "minutes": 17,
+          "items": [
+            {
+              "id": "fc-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 5,
+              "restSeconds": 30
+            },
+            {
+              "id": "fc-sit",
+              "exerciseId": "sit-to-stand",
+              "essential": true,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 30
+            },
+            {
+              "id": "fc-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": true,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 30
+            },
+            {
+              "id": "fc-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": false,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "fc-birddog",
+              "exerciseId": "bird-dog",
+              "essential": false,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 45
+            },
+            {
+              "id": "fc-closing-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": false,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "focus": "More range and single-side work for back, core and legs",
+      "status": "draft",
+      "weeks": 4,
+      "sessions": [
+        {
+          "id": "build-a",
+          "title": "Back and breath",
+          "focus": "Back and deep core",
+          "day": 0,
+          "minutes": 25,
+          "items": [
+            {
+              "id": "ba-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "ba-birddog",
+              "exerciseId": "bird-dog",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "ba-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "ba-angel",
+              "exerciseId": "wall-angel",
+              "essential": false,
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "ba-row",
+              "exerciseId": "band-row",
+              "essential": false,
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "ba-slide",
+              "exerciseId": "heel-slide",
+              "essential": false,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 30
+            }
+          ]
+        },
+        {
+          "id": "build-b",
+          "title": "Steady legs",
+          "focus": "Legs and single sides",
+          "day": 1,
+          "minutes": 25,
+          "items": [
+            {
+              "id": "bb-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "bb-sit",
+              "exerciseId": "sit-to-stand",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "bb-split",
+              "exerciseId": "supported-split-squat",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "bb-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 45
+            },
+            {
+              "id": "bb-stepup",
+              "exerciseId": "step-up",
+              "essential": false,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "bb-calf",
+              "exerciseId": "calf-raise",
+              "essential": false,
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 30
+            }
+          ]
+        },
+        {
+          "id": "build-c",
+          "title": "Quiet core",
+          "focus": "Deep core and sides",
+          "day": 3,
+          "minutes": 25,
+          "items": [
+            {
+              "id": "bc-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "bc-slide",
+              "exerciseId": "heel-slide",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "bc-deadbug",
+              "exerciseId": "dead-bug",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "bc-sideplank",
+              "exerciseId": "side-plank-knees",
+              "essential": false,
+              "sets": 3,
+              "seconds": 15,
+              "restSeconds": 45
+            },
+            {
+              "id": "bc-birddog",
+              "exerciseId": "bird-dog",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "bc-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "build-d",
+          "title": "Back and legs",
+          "focus": "Back, hips and legs",
+          "day": 4,
+          "minutes": 25,
+          "items": [
+            {
+              "id": "bd-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "bd-squat",
+              "exerciseId": "squat",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "bd-row",
+              "exerciseId": "band-row",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "bd-wraise",
+              "exerciseId": "prone-w-raise",
+              "essential": false,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "bd-split",
+              "exerciseId": "supported-split-squat",
+              "essential": false,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "bd-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": false,
+              "sets": 2,
+              "reps": 12,
+              "restSeconds": 45
+            },
+            {
+              "id": "bd-calf",
+              "exerciseId": "calf-raise",
+              "essential": false,
+              "sets": 2,
+              "reps": 12,
+              "restSeconds": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole-body",
+      "name": "Whole body",
+      "focus": "Add push, shoulders and arms to cover every muscle group",
+      "status": "draft",
+      "weeks": 4,
+      "sessions": [
+        {
+          "id": "whole-a",
+          "title": "Push and pull",
+          "focus": "Chest, back and arms",
+          "day": 0,
+          "minutes": 35,
+          "items": [
+            {
+              "id": "wa-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "wa-wallpush",
+              "exerciseId": "wall-push-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wa-row",
+              "exerciseId": "band-row",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wa-angel",
+              "exerciseId": "wall-angel",
+              "essential": false,
+              "sets": 4,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "wa-inclinepush",
+              "exerciseId": "incline-push-up",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 60
+            },
+            {
+              "id": "wa-wraise",
+              "exerciseId": "prone-w-raise",
+              "essential": false,
+              "sets": 4,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "wa-tap",
+              "exerciseId": "incline-shoulder-tap",
+              "essential": false,
+              "sets": 3,
+              "reps": 6,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "whole-b",
+          "title": "Strong base",
+          "focus": "Legs and glutes",
+          "day": 1,
+          "minutes": 35,
+          "items": [
+            {
+              "id": "wb-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "wb-squat",
+              "exerciseId": "squat",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wb-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wb-split",
+              "exerciseId": "supported-split-squat",
+              "essential": false,
+              "sets": 4,
+              "reps": 8,
+              "restSeconds": 60
+            },
+            {
+              "id": "wb-stepup",
+              "exerciseId": "step-up",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 60
+            },
+            {
+              "id": "wb-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": false,
+              "sets": 4,
+              "reps": 12,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "whole-c",
+          "title": "Shoulders and core",
+          "focus": "Shoulders, arms and core",
+          "day": 3,
+          "minutes": 35,
+          "items": [
+            {
+              "id": "wc-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "wc-inclinepush",
+              "exerciseId": "incline-push-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 8,
+              "restSeconds": 30
+            },
+            {
+              "id": "wc-deadbug",
+              "exerciseId": "dead-bug",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "wc-tap",
+              "exerciseId": "incline-shoulder-tap",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 60
+            },
+            {
+              "id": "wc-sideplank",
+              "exerciseId": "side-plank-knees",
+              "essential": false,
+              "sets": 3,
+              "seconds": 20,
+              "restSeconds": 45
+            },
+            {
+              "id": "wc-angel",
+              "exerciseId": "wall-angel",
+              "essential": false,
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 45
+            },
+            {
+              "id": "wc-row",
+              "exerciseId": "band-row",
+              "essential": false,
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 60
+            }
+          ]
+        },
+        {
+          "id": "whole-d",
+          "title": "Everything together",
+          "focus": "Whole body",
+          "day": 5,
+          "minutes": 35,
+          "items": [
+            {
+              "id": "wd-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "wd-sit",
+              "exerciseId": "sit-to-stand",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wd-wallpush",
+              "exerciseId": "wall-push-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wd-row",
+              "exerciseId": "band-row",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "wd-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": false,
+              "sets": 4,
+              "reps": 12,
+              "restSeconds": 45
+            },
+            {
+              "id": "wd-stepup",
+              "exerciseId": "step-up",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "wd-deadbug",
+              "exerciseId": "dead-bug",
+              "essential": false,
+              "sets": 3,
+              "reps": 6,
+              "restSeconds": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strong",
+      "name": "Strong",
+      "focus": "Harder variations and longer circuits",
+      "status": "draft",
+      "weeks": 4,
+      "sessions": [
+        {
+          "id": "strong-a",
+          "title": "Full body circuit",
+          "focus": "Whole body",
+          "day": 0,
+          "minutes": 45,
+          "items": [
+            {
+              "id": "sa-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "sa-squat",
+              "exerciseId": "squat",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sa-inclinepush",
+              "exerciseId": "incline-push-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sa-row",
+              "exerciseId": "band-row",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sa-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 4,
+              "reps": 15,
+              "restSeconds": 45
+            },
+            {
+              "id": "sa-deadbug",
+              "exerciseId": "dead-bug",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 45
+            },
+            {
+              "id": "sa-split",
+              "exerciseId": "supported-split-squat",
+              "essential": false,
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60
+            },
+            {
+              "id": "sa-angel",
+              "exerciseId": "wall-angel",
+              "essential": false,
+              "sets": 3,
+              "reps": 12,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "strong-b",
+          "title": "Legs and lift",
+          "focus": "Legs and glutes",
+          "day": 1,
+          "minutes": 45,
+          "items": [
+            {
+              "id": "sb-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "sb-split",
+              "exerciseId": "supported-split-squat",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "sb-stepup",
+              "exerciseId": "step-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "sb-squat",
+              "exerciseId": "squat",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sb-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "id": "sb-hinge",
+              "exerciseId": "hip-hinge",
+              "essential": false,
+              "sets": 4,
+              "reps": 15,
+              "restSeconds": 45
+            },
+            {
+              "id": "sb-sideplank",
+              "exerciseId": "side-plank-knees",
+              "essential": false,
+              "sets": 3,
+              "seconds": 30,
+              "restSeconds": 60
+            },
+            {
+              "id": "sb-calf",
+              "exerciseId": "calf-raise",
+              "essential": false,
+              "sets": 4,
+              "reps": 15,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "strong-c",
+          "title": "Back and shoulders",
+          "focus": "Upper body",
+          "day": 2,
+          "minutes": 45,
+          "items": [
+            {
+              "id": "sc-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "sc-row",
+              "exerciseId": "band-row",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sc-inclinepush",
+              "exerciseId": "incline-push-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sc-wraise",
+              "exerciseId": "prone-w-raise",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "sc-tap",
+              "exerciseId": "incline-shoulder-tap",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 60
+            },
+            {
+              "id": "sc-angel",
+              "exerciseId": "wall-angel",
+              "essential": false,
+              "sets": 4,
+              "reps": 12,
+              "restSeconds": 45
+            },
+            {
+              "id": "sc-wallpush",
+              "exerciseId": "wall-push-up",
+              "essential": false,
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "id": "sc-birddog",
+              "exerciseId": "bird-dog",
+              "essential": false,
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "strong-d",
+          "title": "Deep core circuit",
+          "focus": "Core and sides",
+          "day": 3,
+          "minutes": 45,
+          "items": [
+            {
+              "id": "sd-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 8,
+              "restSeconds": 30
+            },
+            {
+              "id": "sd-deadbug",
+              "exerciseId": "dead-bug",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "sd-sideplank",
+              "exerciseId": "side-plank-knees",
+              "essential": true,
+              "sets": 2,
+              "seconds": 30,
+              "restSeconds": 30
+            },
+            {
+              "id": "sd-birddog",
+              "exerciseId": "bird-dog",
+              "essential": false,
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60
+            },
+            {
+              "id": "sd-tap",
+              "exerciseId": "incline-shoulder-tap",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 60
+            },
+            {
+              "id": "sd-slide",
+              "exerciseId": "heel-slide",
+              "essential": false,
+              "sets": 4,
+              "reps": 10,
+              "restSeconds": 45
+            },
+            {
+              "id": "sd-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "strong-e",
+          "title": "Strong finish",
+          "focus": "Whole body",
+          "day": 5,
+          "minutes": 45,
+          "items": [
+            {
+              "id": "se-breath",
+              "exerciseId": "diaphragmatic-breathing",
+              "essential": true,
+              "sets": 1,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "se-stepup",
+              "exerciseId": "step-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 6,
+              "restSeconds": 30
+            },
+            {
+              "id": "se-inclinepush",
+              "exerciseId": "incline-push-up",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "se-row",
+              "exerciseId": "band-row",
+              "essential": true,
+              "sets": 2,
+              "reps": 10,
+              "restSeconds": 30
+            },
+            {
+              "id": "se-squat",
+              "exerciseId": "squat",
+              "essential": false,
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 60
+            },
+            {
+              "id": "se-bridge",
+              "exerciseId": "glute-bridge",
+              "essential": false,
+              "sets": 3,
+              "reps": 15,
+              "restSeconds": 45
+            },
+            {
+              "id": "se-split",
+              "exerciseId": "supported-split-squat",
+              "essential": false,
+              "sets": 3,
+              "reps": 10,
+              "restSeconds": 60
+            },
+            {
+              "id": "se-tap",
+              "exerciseId": "incline-shoulder-tap",
+              "essential": false,
+              "sets": 3,
+              "reps": 8,
+              "restSeconds": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

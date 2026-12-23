@@ -1,0 +1,65 @@
+/* One exercise per screen. The stage has a fixed height so nothing jumps between states. */
+.player { --stage-full: clamp(200px, calc(100dvh - 452px), 300px); --stage: var(--stage-full); --actions: 144px; max-width: 480px; margin: 0 auto; padding: calc(var(--safe-top) + 8px) var(--gutter) calc(var(--actions) + var(--safe-bottom) + 24px); }
+.player-top { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: 8px; }
+.player-gap { width: 48px; height: 48px; }
+.player-safety { min-height: 48px; padding: 6px 10px; gap: 8px; }
+.player-name { margin-top: 8px; min-height: 60px; text-align: center; }
+.player-space { height: calc(var(--stage) + 48px); }
+/* Offline, the video note takes its room out of the stage so the counter stays put. */
+.player-space .video-offline { height: 64px; margin-bottom: 8px; overflow: auto; line-height: 1.35; }
+.player-space.noted .player-stage { --stage: calc(var(--stage-full) - 72px); height: calc(var(--stage) + 48px); }
+
+.player-stage { position: relative; height: 100%; }
+.player-sun { position: absolute; top: 0; left: 50%; translate: -50% 0; width: var(--stage); height: var(--stage); padding: 0; border: 0; border-radius: 50%; background: none; }
+.raysun { width: 100%; height: 100%; overflow: visible; transition: transform var(--t) var(--spring); }
+.player-sun:active .raysun { transform: scale(0.94); }
+.raysun-disc { fill: var(--sun); }
+.raysun-ray { stroke: var(--sun); stroke-linecap: round; transition: stroke 200ms; }
+.raysun-ray.lit { stroke: var(--effort); }
+/* At night the figure is pale, so the moon behind her is a dim disc with a bright rim. */
+:root[data-theme='evening'] .raysun-disc { fill: var(--quiet); stroke: var(--sun); stroke-width: 3; }
+
+.player-stage .figure { position: relative; pointer-events: none; }
+.player-stage .figure > svg { width: 100%; height: var(--stage); }
+.player-stage .figure button { pointer-events: auto; }
+.player-stage .figure-say { min-height: 48px; }
+.player-stage .figure-pair { height: var(--stage); align-content: center; }
+.player-stage .figure-pair figure svg { width: 100%; }
+.player-say { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: var(--lead); font-weight: 600; }
+.player-breath-word { position: absolute; top: calc(var(--stage) * 0.36); inset-inline: 0; text-align: center; font: 400 var(--subtitle)/1.2 var(--serif); font-size: min(var(--subtitle), calc(var(--stage) * 0.1)); pointer-events: none; }
+
+/* Reduced motion: the sun moves up so the start and finish pictures have clear sky. */
+.player-stage:has(.figure-pair) .player-sun { width: calc(var(--stage) * 0.56); height: calc(var(--stage) * 0.56); }
+.player-stage:has(.figure-pair) .figure-pair { height: var(--stage); padding-top: calc(var(--stage) * 0.56); align-content: start; }
+.player-stage .figure-pair figure svg { height: calc(var(--stage) * 0.44 - 24px); }
+.player-breath:has(.figure-pair) .player-breath-word { top: calc(var(--stage) * 0.28 - 14px); font-size: var(--lead); }
+
+.player-rest { display: flex; flex-direction: column; align-items: center; }
+.player-rest-sun { position: relative; flex: none; width: calc(var(--stage) * 0.7); height: calc(var(--stage) * 0.7); }
+.player-rest-sun p { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.player-rest-next { flex: 1; min-height: 0; width: 100%; }
+.player-rest-next .figure, .player-rest .player-rest-next .figure > svg { height: 100%; }
+.player-rest-next .figure-pair { height: 100%; width: 70%; margin: 0 auto; }
+
+.player-count { font: 400 3.5rem/1 var(--serif); }
+.player-counter { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.player-counter .btn { padding-inline: 16px; }
+.player-cues { margin-top: 20px; padding-top: 20px; border-top: 2px solid var(--line); }
+.player-cues summary { display: flex; align-items: center; min-height: 44px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em; }
+
+.player-actions { position: fixed; z-index: 4; inset: auto 0 0; display: grid; gap: 8px; padding: 12px max(var(--gutter), calc((100% - 480px) / 2 + var(--gutter))) calc(12px + var(--safe-bottom)); background: var(--sheet); border-radius: var(--round-sheet) var(--round-sheet) 0 0; }
+.player-actions .btn-quiet { background: var(--quiet-on-sheet); }
+.player-main { display: grid; grid-template-columns: 56px 1fr auto; gap: 8px; align-items: center; }
+.player-main .btn-icon { width: 56px; min-height: 56px; }
+.player-main .btn-big { padding-inline: 8px; }
+.player-main > .btn:last-child { min-height: 56px; padding-inline: 18px; }
+.player-adjust { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.player-adjust .btn { min-height: 52px; padding: 6px 4px; min-width: 0; }
+
+.player-doming { padding-top: 16px; border-top: 2px solid var(--line); }
+.player-stop { display: flex; flex-direction: column; justify-content: space-between; min-height: 100dvh; padding-bottom: calc(24px + var(--safe-bottom)); }
+
+@media (max-width: 340px) {
+  .player-safety { padding-inline: 8px; }
+  .player-safety svg { display: none; }
+}

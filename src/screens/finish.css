@@ -1,0 +1,20 @@
+/* The sun grows until it is the whole sky. The hills stay. */
+.finish { position: relative; display: flex; flex-direction: column; min-height: 100dvh; overflow: hidden; color: var(--on-selected); --focus: var(--on-selected); }
+.finish-sun { position: fixed; left: 50%; top: 40%; width: 300vmax; height: 300vmax; margin: -150vmax 0 0 -150vmax; border-radius: 50%; background: var(--sun); animation: finish-rise 1400ms var(--spring) both; }
+@keyframes finish-rise { from { transform: scale(0.06); } }
+.finish-hills { position: relative; flex: none; height: 190px; max-width: 480px; margin: auto auto 0; }
+.finish-body { position: relative; width: 100%; padding-top: calc(var(--safe-top) + 48px); padding-bottom: calc(32px + var(--safe-bottom)); animation: finish-in 500ms 450ms ease-out both; }
+@keyframes finish-in { from { opacity: 0; } }
+.finish-rating { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.finish-rating .btn { min-height: 60px; padding: 8px; background: transparent; border: 2px solid var(--on-selected); color: var(--on-selected); }
+.finish-rating .btn[aria-pressed='true'] { background: var(--sheet); color: var(--ink); border-width: 4px; }
+.finish textarea { color: var(--ink); border-color: var(--on-selected); resize: vertical; }
+.finish .btn-main { background: var(--on-selected); color: var(--sun); }
+.finish-offer { padding-top: 20px; border-top: 2px solid var(--on-selected); }
+.finish-offer .btn-quiet { background: var(--sheet); color: var(--ink); }
+.finish-offer .btn-plain { color: var(--on-selected); }
+.finish-answers { display: flex; flex-wrap: wrap; gap: 8px; }
+.finish [role='status'] { display: flex; align-items: center; gap: 8px; }
+.finish [role='status']:empty { display: none; }
+[data-motion='reduced'] .finish-sun, [data-motion='reduced'] .finish-body { animation: none; }
+@media (prefers-reduced-motion: reduce) { .finish-sun, .finish-body { animation: none; } }
