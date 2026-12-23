@@ -1,0 +1,5 @@
+.wide { display: grid; grid-template-columns: minmax(0, 520px) 320px; justify-content: center; align-items: start; gap: 24px; }
+.wide > main { width: 100%; }
+.side { position: sticky; top: 20px; z-index: 1; margin-top: calc(var(--safe-top) + 100px); max-height: calc(100dvh - var(--tabbar) - 120px); overflow-y: auto; }
+.side .ribbon, .side .card { border-radius: var(--round); }
+.side-when { display: block; }

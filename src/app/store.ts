@@ -3,12 +3,12 @@ import { useSyncExternalStore } from 'react';
 import { loadContent } from '../data/load';
 import { clearAll, db, getKV, setKV } from '../db/db';
 import { uid } from './uid';
-import { toISODate } from '../domain/dates';
+import { mondayOf, toISODate } from '../domain/dates';
 import { diffPlans } from '../domain/diff';
-import { emptyOverlay, mergeSession } from '../domain/merge';
+import { addOnce, emptyOverlay, mergeSession, newItem, removeOnce, withOnce } from '../domain/merge';
 import { currentLevel, type Suggestion } from '../domain/progression';
 import { mergeLogs } from '../domain/backup-due';
-import { findPhase } from '../domain/schedule';
+import { findPhase, nextOccurrence, weekOccurrences } from '../domain/schedule';
 import { createWorkout, hydrate, toLog, workoutReducer, type WorkoutAction } from '../domain/workout';
 import type {
   ActiveWorkout, Backup, CheckIn, Exercise, MergedSession, Overlay, Phase, Plan, PlanPosition, ProgressDecision, Rating, Session, Settings, WorkoutLog,
@@ -18,6 +18,8 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'auto', sound: true, haptics: true, motion: 'auto', alwaysShowVideos: false,
   lastBackupAt: null, backupReminderDismissedAt: null,
 };
+
+export type Feeling = 'good' | 'tired' | 'off';
 
 export interface AppState {
   status: 'loading' | 'ready' | 'error';
@@ -34,11 +36,13 @@ export interface AppState {
   planNews: string[];
   /** The log just finished, for the finish screen's suggestions. */
   lastFinishedId: string | null;
+  /** How she said she is today. Held only while the app is open, never saved. */
+  feeling: { date: string; value: Feeling } | null;
 }
 
 let state: AppState = {
   status: 'loading', error: '', exercises: [], plan: null as unknown as Plan, overlay: emptyOverlay(''), logs: [], decisions: [],
-  position: null, settings: DEFAULT_SETTINGS, active: null, planNews: [], lastFinishedId: null,
+  position: null, settings: DEFAULT_SETTINGS, active: null, planNews: [], lastFinishedId: null, feeling: null,
 };
 const listeners = new Set<() => void>();
 const set = (patch: Partial<AppState>) => { state = { ...state, ...patch }; listeners.forEach((l) => l()); };
@@ -91,7 +95,28 @@ export function sessionForHer(s: AppState, session: Session): MergedSession {
   };
 }
 
+/** The week, what comes next, and the session as Today offers it, extras included. */
+export function todaysSession(s: AppState, date: string) {
+  const phase = phaseOf(s);
+  const week = weekOccurrences(phase, s.overlay, s.logs, mondayOf(date), date);
+  const next = nextOccurrence(week, date);
+  const template = phase.sessions.find((x) => x.id === next?.sessionId) ?? phase.sessions[0];
+  return { phase, week, next, session: withOnce(sessionForHer(s, template), s.overlay, date, s.exercises) };
+}
+
 /* ---------- Changing ---------- */
+
+export function setFeeling(value: Feeling) {
+  set({ feeling: { date: today(), value } });
+}
+
+export function addForToday(exercise: Exercise, id: string) {
+  setOverlay(addOnce(state.overlay, today(), newItem(exercise, id)));
+}
+
+export function removeForToday(itemId: string) {
+  setOverlay(removeOnce(state.overlay, today(), [itemId]));
+}
 
 export function updateSettings(patch: Partial<Settings>) {
   const settings = { ...state.settings, ...patch };
@@ -129,6 +154,8 @@ export async function endWorkout(status: 'done' | 'stopped', rating: Rating | nu
   const log = toLog(state.active, { status, rating, note: note.trim(), now: Date.now() });
   await (await db()).put('logs', log);
   set({ logs: [...state.logs, log], lastFinishedId: log.id });
+  // What was added for today has now been done. A stopped session keeps it.
+  if (status === 'done' && state.overlay.once) setOverlay(removeOnce(state.overlay, today(), log.items.map((i) => i.itemId)));
   saveActive(null);
   return log;
 }

@@ -240,6 +240,33 @@ export function moveOccurrence(overlay: Overlay, key: string, isoDate: string): 
   return { ...overlay, moves: { ...overlay.moves, [key]: isoDate } };
 }
 
+/* ---------- One day only ---------- */
+
+/** Past days are dropped as a new one is written, so this never piles up. */
+export function addOnce(overlay: Overlay, date: string, item: SessionItem): Overlay {
+  return { ...overlay, once: { [date]: [...(overlay.once?.[date] ?? []), { ...item }] } };
+}
+
+export function removeOnce(overlay: Overlay, date: string, itemIds: string[]): Overlay {
+  const left = (overlay.once?.[date] ?? []).filter((i) => !itemIds.includes(i.id));
+  return { ...overlay, once: left.length ? { [date]: left } : {} };
+}
+
+/** The session with that day's extras at the end. */
+export function withOnce(session: MergedSession, overlay: Overlay | null, date: string, exercises: Exercise[]): MergedSession {
+  const extras = (overlay?.once?.[date] ?? []).flatMap((item): MergedItem[] => {
+    const exercise = exercises.find((e) => e.id === item.exerciseId);
+    if (!exercise || session.items.some((i) => i.exerciseId === item.exerciseId)) return [];
+    return [{ ...item, level: 'standard', changes: ['Added for today'], addedByHer: true }];
+  });
+  return extras.length ? { ...session, items: [...session.items, ...extras] } : session;
+}
+
+/** Puts one week back on the coach's usual days. */
+export function clearWeekMoves(overlay: Overlay, monday: string): Overlay {
+  return { ...overlay, moves: Object.fromEntries(Object.entries(overlay.moves).filter(([key]) => !key.startsWith(`${monday}:`))) };
+}
+
 export function newItem(exercise: Exercise, id: string): SessionItem {
   return { id: id.startsWith('mine-') ? id : `mine-${id}`, exerciseId: exercise.id, essential: false, ...exercise.dose };
 }

@@ -1,4 +1,15 @@
-.lib-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lib-bar { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; padding: calc(var(--safe-top) + 8px) 0 8px; background: var(--sky); }
+.lib-bar select { width: 100%; min-height: 48px; padding: 8px 2px; border: 2px solid var(--edge); border-radius: 14px; background: var(--sheet); text-overflow: ellipsis; }
+.move { display: grid; gap: 8px; padding-block: 12px 20px; }
+.move .ex-row { min-height: 80px; padding: 8px 0 0; }
+.move-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.move-chips:empty { display: none; }
+.move-chip { padding: 2px 12px; border-radius: 12px; background: var(--quiet-on-sheet); font-size: 0.875rem; font-weight: 500; }
+.move-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.move-actions > .btn { flex: 1 1 130px; width: auto; min-height: 48px; padding-inline: 12px; }
+.lib-none { justify-items: center; text-align: center; }
+.lib-none .bm-svg { width: 90px; }
+.lib-none .bm-body { fill: var(--line); }
 .lib-count { min-height: 48px; }
 #lib-results { scroll-margin-top: 16px; }
 .lib-detail .figure-say .btn { flex: none; }

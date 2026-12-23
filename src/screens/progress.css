@@ -31,6 +31,16 @@
 .prog-ghost-suns { display: flex; gap: 6px; }
 .prog-ghost-suns span { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--edge); }
 
+.prog-swatch { width: 16px; height: 16px; border-radius: 5px; background: var(--line); }
+.prog-swatch-1 { background: var(--hill-far); border: 1px solid var(--hill-mid); }
+.prog-swatch-2 { background: var(--hill-mid); border: 2px solid var(--hill-near); }
+.prog-swatch-3 { background: var(--hill-near); border: 2px solid var(--ink); }
+:root[data-theme='evening'] .prog-swatch-1 { background: color-mix(in srgb, var(--hill-mid), var(--ink) 15%); }
+:root[data-theme='evening'] .prog-swatch-2 { background: color-mix(in srgb, var(--hill-mid), var(--ink) 45%); }
+:root[data-theme='evening'] .prog-swatch-3 { background: color-mix(in srgb, var(--hill-mid), var(--ink) 75%); }
+.prog-as-list summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
+.prog-move-name { display: flex; align-items: center; gap: 8px; }
+
 .prog-list > li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .prog-list > li:first-child { border-top: 0; padding-top: 0; }
 .prog-row { display: grid; gap: 2px; }
@@ -41,6 +51,9 @@
 .prog-session summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 6px; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--t) var(--spring); }
 .prog-session[open] summary::after { rotate: 225deg; }
 .prog-meta { display: block; }
+.prog-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.prog-chip { padding: 2px 10px; border-radius: 12px; background: var(--quiet-on-sheet); font-size: 0.875rem; font-weight: 500; }
+.prog-session-note { margin-top: 12px; padding: 12px 16px; border-radius: var(--round); background: var(--quiet-on-sheet); }
 .prog-moves { display: grid; gap: 10px; margin-top: 12px; padding-left: 16px; border-left: 4px solid var(--line); }
 .prog-moves li { display: grid; }
 

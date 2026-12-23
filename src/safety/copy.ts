@@ -28,6 +28,10 @@ export const SAFETY = {
     body: 'You can do the 8-minute version. It counts just as much.',
   },
 
+  welcome: 'Tired? You can do the 8-minute version. Something feels off? Rest is the plan.',
+
+  backToBack: 'That’s two days in a row. Fine if you feel good.',
+
   button: 'Something doesn’t feel right',
 
   chooser: {

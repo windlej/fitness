@@ -271,7 +271,7 @@ All moves (18)
 - **Time:** `estimateMinutes` on the exercise's usual dose.
 - **Preview:** a sheet with the moving figure and three cues. Tapping the card body still opens the full page.
 - **Add to today:** today the app can only add to a session *every week*. A true one-off needs a new field in the overlay (and in the backup schema). Until then label the button **"Add to a session"**. Show it only for checked, low-impact, non-high-core moves; otherwise "Your coach is still checking this one."
-- **Good for today:** only addable moves, from the current phase, not already in today's session, favoring areas with the fewest recent sets. Tired: low core load only. Something feels off (chosen on Today): hide the section. That choice is not saved today, so it needs to be held in the store for the day.
+- **Good for today:** up to two addable moves from the current phase. Ones not already in today’s session come first, then areas with the fewest recent sets. (Foundation sessions hold every checked move, so these are often already in today’s; the card says so.) Tired: low core load only. Something feels off: hide the section. The choice is held while the app is open and never saved.
 - **No results:** pale figure, "Nothing fits all of those together.", one button per filter ("Remove Band"), then "Clear all".
 
 ### 2.5 Plan

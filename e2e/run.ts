@@ -42,10 +42,11 @@ try {
   let ctx = await open();
   let page = await visit(ctx);
 
+  await button(page, 'Skip').click();
   await button(page, 'Start').waitFor();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.waitForTimeout(1500);
-  step('first run opens straight to Today, ready to start');
+  step('first run offers a short welcome, then Today is ready to start');
 
   // Airplane mode from here to the end of the session.
   await ctx.setOffline(true);

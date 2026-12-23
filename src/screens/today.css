@@ -6,9 +6,15 @@
 .today-notice { margin: 0; border-radius: 0; border-top: 2px solid var(--quiet-on-sheet); }
 .today-changes { display: grid; gap: 6px; }
 .today-changes li { padding-left: 16px; border-left: 4px solid var(--sun); }
-.week { display: grid; grid-template-columns: repeat(7, 1fr); padding-top: 8px; }
-.week li { display: grid; justify-items: center; gap: 4px; padding: 6px 0; border-radius: 16px; font-weight: 500; color: var(--muted); }
-.week li[aria-current] { background: var(--quiet-on-sheet); color: var(--ink); font-weight: 600; }
+.today-context { margin-top: 4px; font-weight: 500; }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); margin-inline: -10px; padding-top: 8px; }
+.week button { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; width: 100%; min-height: 64px; padding: 6px 0 10px; border: 0; border-radius: 18px; background: transparent; font-weight: 500; color: var(--muted); }
+.week button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--edge); }
+.week button[aria-current] { background: var(--quiet-on-sheet); color: var(--ink); font-weight: 600; }
+.week button[aria-current]::after { content: ''; position: absolute; bottom: 4px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ink); }
+.week-about { padding-top: 8px; text-align: center; }
+.week-about:empty { display: none; }
+@media (max-width: 340px) { .week-third { display: none; } }
 
 /* On wide screens the hills spill past the column (the sky's overflow is visible). */
 @media (min-width: 600px) {

@@ -3,9 +3,10 @@ import { phaseOf, sessionForHer, setOverlay, today as todayISO, useApp } from '.
 import { DaySun, MARK_WORDS, type DayMark } from '../../components/DaySun';
 import { Button, IconButton, Sheet } from '../../components/ui';
 import { addDays, mondayOf, toISODate } from '../../domain/dates';
-import { moveOccurrence } from '../../domain/merge';
+import { clearWeekMoves, moveOccurrence } from '../../domain/merge';
 import { weekOccurrences } from '../../domain/schedule';
 import { estimateMinutes } from '../../domain/workout';
+import { SAFETY } from '../../safety/copy';
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const shortDate = (iso: string) => new Date(`${iso}T12:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -47,23 +48,35 @@ export function Week() {
     rows.push({ key: log.id, date, mark: 'done', title: log.title, meta: 'Done', movable: false });
   }
 
+  const dayName = (date: string) => DAYS[DAYS.findIndex((_, i) => addDays(monday, i) === date)];
+  /** A session already on that day, which would trade places with the one being moved. */
+  const partner = (date: string) => rows.find((r) => r.date === date && r.movable && r.key !== moving?.key);
   const move = (date: string) => {
-    if (!moving) return;
-    setOverlay(moveOccurrence(overlay, moving.key, date));
-    setSaid(`${moving.title} moved to ${DAYS[DAYS.findIndex((_, i) => addDays(monday, i) === date)]}.`);
+    if (!moving || date === moving.date) return setMoving(null);
+    const other = partner(date);
+    let next = moveOccurrence(overlay, moving.key, date);
+    if (other) next = moveOccurrence(next, other.key, moving.date);
+    setOverlay(next);
+    const after = weekOccurrences(phase, next, logs, monday, today).map((o) => o.date).sort();
+    const close = after.some((d, i) => i > 0 && addDays(after[i - 1], 1) === d);
+    setSaid([
+      other ? `${moving.title} and ${other.title} swapped.` : `${moving.title} moved to ${dayName(date)}.`,
+      close ? SAFETY.backToBack : '',
+    ].join(' ').trim());
     setMoving(null);
   };
+  const moved = !past && planned.some((o) => o.moved);
   const title = offset === 0 ? 'This week' : offset === 1 ? 'Next week' : offset === -1 ? 'Last week' : `Week of ${shortDate(monday)}`;
 
   return (
     <section className="card plan-week" aria-label={title}>
       <div className="plan-week-head">
-        <IconButton icon="back" label="Previous week" disabled={monday <= mondayOf(first)} onClick={() => setOffset(offset - 1)} />
+        <IconButton icon="back" label="Previous week" disabled={monday <= mondayOf(first)} onClick={() => { setSaid(''); setOffset(offset - 1); }} />
         <div aria-live="polite">
           <h2 className="subtitle">{title}</h2>
           <p className="muted">{shortDate(monday)} to {shortDate(addDays(monday, 6))}</p>
         </div>
-        <IconButton icon="forward" label="Next week" onClick={() => setOffset(offset + 1)} />
+        <IconButton icon="forward" label="Next week" onClick={() => { setSaid(''); setOffset(offset + 1); }} />
       </div>
 
       <ol>
@@ -90,7 +103,7 @@ export function Week() {
                   return (
                     <div key={r.key} className="plan-session">
                       {r.href ? <a className="plan-link" href={r.href}>{words}</a> : <div className="plan-link">{words}</div>}
-                      {r.movable && <Button className="plan-move" aria-label={`Move ${r.title}`} onClick={() => setMoving(r)}>Move</Button>}
+                      {r.movable && <IconButton icon="more" className="plan-move" label={`Change day for ${r.title}`} onClick={() => setMoving(r)} />}
                     </div>
                   );
                 })}
@@ -100,9 +113,10 @@ export function Week() {
         })}
       </ol>
       {past && rows.length === 0 && <p className="muted">A quiet week.</p>}
-      <p className="visually-hidden" role="status">{said}</p>
+      <p className="plan-said" role="status">{said}</p>
+      {moved && <Button look="plain" onClick={() => { setOverlay(clearWeekMoves(overlay, monday)); setSaid('Back to the usual days.'); }}>Back to the usual days</Button>}
 
-      <Sheet open={moving !== null} onClose={() => setMoving(null)} title="Move to">
+      <Sheet open={moving !== null} onClose={() => setMoving(null)} title="Change day">
         <div className="stack-s">
           <p className="lead">{moving?.title}</p>
           {DAYS.map((day, i) => {
@@ -110,7 +124,7 @@ export function Week() {
             const now = date === moving?.date;
             return (
               <button key={day} type="button" className={`plan-pick ${now ? 'plan-pick-now' : ''}`} aria-current={now || undefined} onClick={() => move(date)}>
-                <span className="strong">{day}</span><span>{now ? 'Here now' : shortDate(date)}</span>
+                <span className="strong">{day}</span><span>{now ? 'Here now' : partner(date) ? `Swap with ${partner(date)!.title}` : 'Move here'}</span>
               </button>
             );
           })}

@@ -10,6 +10,13 @@
 .finish-rating .btn[aria-pressed='true'] { background: var(--sheet); color: var(--ink); border-width: 4px; }
 .finish textarea { color: var(--ink); border-color: var(--on-selected); resize: vertical; }
 .finish .btn-main { background: var(--on-selected); color: var(--sun); }
+.finish .btn-plain { color: var(--on-selected); }
+.finish-suns { display: flex; flex-wrap: wrap; gap: 8px; }
+.finish-suns span { width: 20px; height: 20px; border-radius: 50%; background: var(--sheet); }
+.finish-suns span:last-child { animation: finish-sun-up 900ms 200ms var(--spring) both; }
+@keyframes finish-sun-up { from { opacity: 0; transform: translateY(28px); } }
+[data-motion='reduced'] .finish-suns span { animation: none; }
+@media (prefers-reduced-motion: reduce) { .finish-suns span:last-child { animation: none; } }
 .finish-offer { padding-top: 20px; border-top: 2px solid var(--on-selected); }
 .finish-offer .btn-quiet { background: var(--sheet); color: var(--ink); }
 .finish-offer .btn-plain { color: var(--on-selected); }

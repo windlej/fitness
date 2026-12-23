@@ -6,4 +6,12 @@
 .bm-pad { fill: var(--line); stroke: transparent; stroke-width: 2.5; transition: fill 160ms; }
 .bm-area:hover .bm-pad { stroke: var(--ink); }
 .bm-area[aria-pressed='true'] .bm-pad { fill: var(--selected); stroke: var(--ink); }
+/* Attention shading, sky to hill green. Each step also gets a heavier outline. */
+.bm-area[data-level='1'] .bm-pad { fill: var(--hill-far); stroke: var(--hill-mid); stroke-width: 1; }
+.bm-area[data-level='2'] .bm-pad { fill: var(--hill-mid); stroke: var(--hill-near); stroke-width: 2; }
+.bm-area[data-level='3'] .bm-pad { fill: var(--hill-near); stroke: var(--ink); stroke-width: 2.5; }
+:root[data-theme='evening'] .bm-area[data-level='1'] .bm-pad { fill: color-mix(in srgb, var(--hill-mid), var(--ink) 15%); }
+:root[data-theme='evening'] .bm-area[data-level='2'] .bm-pad { fill: color-mix(in srgb, var(--hill-mid), var(--ink) 45%); }
+:root[data-theme='evening'] .bm-area[data-level='3'] .bm-pad { fill: color-mix(in srgb, var(--hill-mid), var(--ink) 75%); }
+.bm-area[data-level][aria-pressed='true'] .bm-pad { stroke: var(--sun); stroke-width: 5; }
 .bm-area:focus-visible .bm-pad { stroke: var(--focus); stroke-width: 4; stroke-dasharray: 6 4; }

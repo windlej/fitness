@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Icon, type IconName } from '../components/Icon';
+import { SideColumn, useWide } from '../components/SideColumn';
 import { Finish } from '../screens/Finish';
 import { Library } from '../screens/Library';
 import { PlanScreen } from '../screens/Plan';
@@ -57,6 +58,7 @@ export function App() {
   const screen = SCREENS[name] ?? SCREENS.today;
   const key = `${name}/${rest.join('/')}`;
   const firstView = useRef(true);
+  const wide = useWide();
 
   useEffect(() => {
     document.title = `${screen.title} · fitness`;
@@ -69,7 +71,10 @@ export function App() {
   if (status === 'error') return <main className="page stack"><h1 className="title">The plan didn’t open</h1><p>{error}</p><button className="btn btn-main" onClick={() => location.reload()}>Try again</button></main>;
   return (
     <>
-      {screen.view(rest)}
+      {/* One wrapper at every width, so crossing the breakpoint keeps what is on screen. */}
+      {screen.tabs
+        ? <div className={wide ? 'wide' : undefined}>{screen.view(rest)}{wide && <SideColumn at={name} />}</div>
+        : screen.view(rest)}
       {screen.tabs && <Tabs at={name in SCREENS ? name : 'today'} />}
       <UpdatePrompt quiet={name === 'workout' || name === 'finish'} />
     </>

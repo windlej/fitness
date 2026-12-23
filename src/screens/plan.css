@@ -8,23 +8,26 @@
 .plan-day-body { flex: 1; min-width: 0; display: grid; gap: 14px; align-content: center; }
 .plan-session { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 8px; }
 .plan-link { flex: 1 1 150px; display: grid; gap: 2px; min-height: 44px; align-content: center; text-decoration: none; line-height: 1.35; }
-.plan-session .plan-move { min-height: 44px; padding: 8px 16px; }
+.plan-session .plan-move { width: 44px; min-height: 44px; }
+.plan-said:empty { display: none; }
+.plan-pick span:last-child { text-align: right; }
 .plan-pick { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: var(--control); padding: 8px 20px; border: 0; border-radius: 999px; background: var(--quiet-on-sheet); }
 .plan-pick-now { background: var(--selected); color: var(--on-selected); }
 
 /* The path: a line with a stop for each phase. */
-.plan-step { position: relative; display: grid; grid-template-columns: 28px 1fr; gap: 0 14px; padding-bottom: 12px; }
-.plan-step:not(:last-child)::before { content: ''; position: absolute; left: 12.5px; top: 36px; bottom: -8px; width: 3px; border-radius: 2px; background: var(--line); }
-.plan-dot { display: grid; place-items: center; width: 28px; height: 28px; margin-top: 10px; border-radius: 50%; border: 3px solid var(--line); }
-.plan-step-done .plan-dot { border-color: var(--ink); color: var(--ink); }
-.plan-step-here .plan-dot { border-color: var(--ink); background: var(--sun); }
-.plan-step summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; list-style: none; border-radius: 8px; }
-.plan-step summary::-webkit-details-marker { display: none; }
-.plan-step summary > span { display: grid; line-height: 1.35; }
-.plan-step summary svg { flex: none; transition: transform var(--t) var(--spring); }
-.plan-step details[open] summary svg { transform: rotate(180deg); }
-.plan-step details p { padding-top: 6px; }
-.plan-step > .btn { grid-column: 2; justify-self: start; margin-top: 8px; }
+.plan-step { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0 14px; padding-bottom: 14px; }
+.plan-step:not(:last-child)::before { content: ''; position: absolute; left: 12.5px; top: 44px; bottom: -6px; width: 3px; border-radius: 2px; background: var(--line); }
+.plan-step-done:not(:last-child)::before { background: var(--sun); }
+.plan-dot { margin-top: 10px; }
+.plan-node { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 0; border: 0; background: none; text-align: left; }
+.plan-node > span { display: grid; line-height: 1.35; }
+.plan-node svg { flex: none; }
+.plan-bar { display: block; height: 10px; border-radius: 5px; background: var(--quiet-on-sheet); }
+.plan-bar span { display: block; height: 100%; border-radius: 5px; background: var(--sun); }
+.plan-more { padding-bottom: 8px; }
+.plan-more .btn { justify-self: start; }
+.plan-sessions { display: grid; gap: 8px; padding-left: 14px; border-left: 4px solid var(--line); }
+.plan-sessions li { display: grid; line-height: 1.35; }
 
 /* Session page */
 .plan-session-page .page-head h1 { font-size: 2.5rem; }

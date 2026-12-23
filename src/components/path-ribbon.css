@@ -1,0 +1,6 @@
+.ribbon { display: grid; gap: 8px; width: 100%; padding: 16px var(--gutter); border: 0; border-radius: var(--round); background: var(--sheet); text-align: left; }
+.ribbon-line { display: flex; align-items: center; justify-content: space-between; position: relative; }
+.ribbon-line::before { content: ''; position: absolute; inset-inline: 7px; height: 3px; border-radius: 2px; background: var(--line); }
+.ribbon-line span { position: relative; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--line); background: var(--sheet); }
+.ribbon-line span.ribbon-done { border-color: var(--sun); background: var(--sun); }
+.ribbon-line span.ribbon-here { width: 20px; height: 20px; border-color: var(--ink); background: var(--sun); }

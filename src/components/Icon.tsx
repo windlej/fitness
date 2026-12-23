@@ -28,6 +28,7 @@ const PATHS = {
   library: 'M4 5h6v14H4zM14 5h6v14h-6z',
   progress: 'M4 20c4 0 4-7 8-7s4-8 8-8M4 20h16',
   move: 'M8 6h8M8 12h8M8 18h8',
+  more: 'M5 11a1 1 0 100 2 1 1 0 000-2zM12 11a1 1 0 100 2 1 1 0 000-2zM19 11a1 1 0 100 2 1 1 0 000-2z',
   info: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 8v.01',
   moon: 'M19 14.5A8 8 0 019.5 5 8 8 0 1019 14.5z',
 } as const;

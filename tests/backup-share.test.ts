@@ -91,6 +91,6 @@ describe('stats', () => {
     expect(sessionsDone(logs)).toBe(1);
     expect(muscleBalance(logs, library).slice(0, 2)).toEqual([{ muscle: 'glutes', sets: 4 }, { muscle: 'quads', sets: 2 }]);
     expect(muscleBalance([], library)).toHaveLength(12);
-    expect(progressions(decisions, library)).toEqual([{ at: at(22), name: 'Bridge', text: 'Moved up to hard bridge' }]);
+    expect(progressions(decisions, library)).toEqual([{ at: at(22), name: 'Bridge', text: 'Moved up to hard bridge', before: 'Bridge', after: 'Hard bridge', up: true }]);
   });
 });

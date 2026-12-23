@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { phaseOf, today, useApp } from '../app/store';
-import { MuscleBars } from '../components/MuscleBars';
+import { DaySun } from '../components/DaySun';
 import { Button, Sheet } from '../components/ui';
 import { consistencyLine, heatWeeks } from '../domain/consistency';
 import { addDays, toISODate } from '../domain/dates';
 import { muscleBalance, notes, progressions } from '../domain/stats';
+import { Balance } from './progress/Balance';
 import { Consistency } from './progress/Consistency';
 import { Empty } from './progress/Empty';
 import { HeatStrip } from './progress/HeatStrip';
 import { History, Paged } from './progress/History';
+import { Notes } from './progress/Notes';
 import { ShareBody } from './progress/ShareBody';
 import { Hills } from './progress/Suns';
 import { dayWords } from './progress/words';
@@ -48,7 +50,7 @@ export function Progress() {
         <section className="stack" aria-labelledby="prog-muscles">
           <h2 className="subtitle" id="prog-muscles">Muscle balance</h2>
           {balance.some((b) => b.sets > 0)
-            ? <MuscleBars data={balance} caption="Finished sets in the last 4 weeks" />
+            ? <Balance data={balance} />
             : <Empty art="body">{logs.length ? 'No sets in the last 4 weeks. They’ll show here when you’re back.' : 'Areas you work will appear here.'}</Empty>}
         </section>
 
@@ -58,8 +60,13 @@ export function Progress() {
             <Paged items={moved} label="movements">
               {(m) => (
                 <li key={`${m.at}-${m.name}`} className="prog-row">
-                  <span className="strong">{m.name}</span>
-                  <span>{m.text}</span>
+                  <span className="strong prog-move-name">{m.up && <DaySun mark="done" size={18} />}{m.name}</span>
+                  {m.up ? (
+                    <>
+                      <span>{m.before} <span aria-hidden="true">→</span><span className="visually-hidden">to</span> {m.after}</span>
+                      <span>A new version, on your terms.</span>
+                    </>
+                  ) : <span>{m.text}</span>}
                   <span className="muted">{dayWords(m.at)}</span>
                 </li>
               )}
@@ -76,16 +83,8 @@ export function Progress() {
 
         <section className="stack" aria-labelledby="prog-notes">
           <h2 className="subtitle" id="prog-notes">Your notes</h2>
-          {written.length ? (
-            <Paged items={written} label="notes">
-              {(n) => (
-                <li key={n.at} className="prog-row">
-                  <p className="lead prog-note">{n.note}</p>
-                  <span className="muted">{n.title} · {dayWords(n.at)}</span>
-                </li>
-              )}
-            </Paged>
-          ) : <Empty art="lines">A few words after a session can help you notice change.</Empty>}
+          {written.length ? <Notes notes={written} />
+            : <Empty art="lines">A few words after a session can help you notice change.</Empty>}
         </section>
 
         {logs.length > 0 && <Button look="main" big wide icon="share" onClick={() => setSharing(true)}>Share with coach</Button>}

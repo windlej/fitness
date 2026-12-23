@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { go } from '../app/router';
 import { updateSettings, useApp } from '../app/store';
 import { SafetyList } from '../components/SafetyList';
 import { Button, Page, Segmented, Sheet, Switch } from '../components/ui';
@@ -19,6 +20,7 @@ export function SettingsScreen() {
           <Button big wide icon="heart" onClick={() => setHelp(true)}>When to get help</Button>
           <p className="muted">{SAFETY.notMedicalAdvice}</p>
           <p className="muted">{SAFETY.timing}</p>
+          <Button look="plain" onClick={() => { updateSettings({ welcomeSeen: false }); go('/today'); }}>Show the welcome again</Button>
         </section>
 
         <section className="card stack" aria-labelledby="set-app">

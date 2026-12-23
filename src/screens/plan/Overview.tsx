@@ -1,19 +1,18 @@
-import { phaseOf, today as todayISO, useApp } from '../../app/store';
+import { phaseOf, useApp } from '../../app/store';
+import { PathRibbon } from '../../components/PathRibbon';
 import { Page } from '../../components/ui';
-import { weekNumber } from '../../domain/schedule';
 import { Phases } from './Phases';
 import { Week } from './Week';
 
 export function Overview() {
-  const state = useApp((s) => s);
-  const phase = phaseOf(state);
-  const week = weekNumber(state.position, todayISO());
+  const phase = useApp(phaseOf);
+  const toPath = () => document.getElementById('plan-path')?.scrollIntoView({ block: 'center' });
   return (
     <Page title={phase.name}>
       <div className="stack-l">
-        <div className="stack-s">
+        <div className="stack">
           <p className="lead">{phase.focus}.</p>
-          <p className="muted">{week > phase.weeks ? 'Stay as long as you like.' : `Week ${week} of ${phase.weeks}`}</p>
+          <PathRibbon onOpen={toPath} />
         </div>
         <Week />
         <Phases />

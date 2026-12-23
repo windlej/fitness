@@ -30,6 +30,7 @@ const overlay = z.object({
     items: z.record(z.string(), itemPatch), added: z.array(sessionItem), order: z.array(z.string()).nullable(),
   })),
   moves: z.record(z.string(), z.string()),
+  once: z.record(z.string(), z.array(sessionItem)).optional(),
 });
 const workoutItem = z.object({
   itemId: z.string(), exerciseId: z.string(), level, sets: num, restSeconds: num, ...amounts,
@@ -60,6 +61,7 @@ const backup: z.ZodType<Backup> = z.object({
     theme: z.enum(['auto', 'day', 'evening']), sound: z.boolean(), haptics: z.boolean(),
     motion: z.enum(['auto', 'reduced']), alwaysShowVideos: z.boolean(),
     lastBackupAt: z.string().nullable(), backupReminderDismissedAt: z.string().nullable(),
+    welcomeSeen: z.boolean().optional(),
   }),
 });
 

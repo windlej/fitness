@@ -140,6 +140,8 @@ export interface Overlay {
   sessions: Record<string, SessionOverlay>;
   /** Occurrence key -> ISO date she moved it to. */
   moves: Record<string, string>;
+  /** ISO date -> moves she added for that day only. */
+  once?: Record<string, SessionItem[]>;
 }
 
 /** An item after her edits are applied. */
@@ -254,6 +256,8 @@ export interface Settings {
   alwaysShowVideos: boolean;
   lastBackupAt: string | null;
   backupReminderDismissedAt: string | null;
+  /** Unset until she has seen the welcome; false asks for it again. */
+  welcomeSeen?: boolean;
 }
 
 export interface Backup {

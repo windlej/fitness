@@ -51,7 +51,16 @@ export function BodyOutline() {
   return <svg className="bm-svg" viewBox="36 4 208 442"><Body /></svg>;
 }
 
-export function BodyMap({ selected, onSelect }: { selected: Muscle | null; onSelect: (m: Muscle | null) => void }) {
+interface Props {
+  selected: Muscle | null;
+  onSelect: (m: Muscle | null) => void;
+  /** Shades each area from 0 (nothing yet) to 3. */
+  levels?: Record<Muscle, number>;
+  /** What a screen reader says for an area, when its name alone isn't enough. */
+  describe?: (m: Muscle) => string;
+}
+
+export function BodyMap({ selected, onSelect, levels, describe }: Props) {
   const has = (side: Side, m: Muscle | null) => AREAS[side].some((a) => a.muscle === m);
   const [side, setSide] = useState<Side>(selected && !has('front', selected) ? 'back' : 'front');
   const [last, setLast] = useState(selected);
@@ -75,7 +84,7 @@ export function BodyMap({ selected, onSelect }: { selected: Muscle | null; onSel
       <svg className="bm-svg" viewBox="36 4 208 442" role="group" aria-label={`Muscles, ${side} view`}>
         <Body />
         {AREAS[side].map((a) => (
-          <g key={`${side}-${a.muscle}`} className="bm-area" role="button" tabIndex={0} aria-label={MUSCLE_WORDS[a.muscle]}
+          <g key={`${side}-${a.muscle}`} className="bm-area" role="button" tabIndex={0} aria-label={describe?.(a.muscle) ?? MUSCLE_WORDS[a.muscle]} data-level={levels?.[a.muscle]}
             aria-pressed={selected === a.muscle} onClick={() => toggle(a.muscle)} onKeyDown={onKey(a.muscle)}>
             <title>{MUSCLE_WORDS[a.muscle]}</title>
             {/* An unseen wider edge makes small areas easier to tap. The list below does the same job. */}
