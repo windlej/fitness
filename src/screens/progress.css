@@ -1,12 +1,35 @@
-/* The suns sit on the sky; the sheet rises over the near hill, as on Today. */
+/* The top card floats on the sky; the sheet rises over the near hill, as on Today. */
 .prog { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(var(--tabbar) + var(--safe-bottom)); }
+.prog-count { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.prog-suns { display: flex; flex-wrap: wrap-reverse; align-items: center; align-content: flex-start; gap: 6px; }
+.prog-sun { width: 18px; height: 18px; border-radius: 50%; background: var(--sun); }
+.prog-sun-ten { width: 30px; height: 30px; }
+.prog-key { padding-top: 8px; }
 .prog-sky { margin: 0 calc(-1 * var(--gutter)); }
-.prog-suns { display: flex; flex-wrap: wrap-reverse; align-items: center; align-content: flex-start; gap: 8px; min-height: 40px; padding: 0 var(--gutter); }
-.prog-sun { width: 22px; height: 22px; border-radius: 50%; background: var(--sun); }
-.prog-sun-ten { width: 36px; height: 36px; }
-.prog-key { padding: 8px var(--gutter) 0; }
 .prog-hills { display: block; width: 100%; height: 84px; margin-top: 4px; }
 .prog-sheet { position: relative; flex: 1; display: grid; gap: 36px; align-content: start; margin: -14px calc(-1 * var(--gutter)) 0; border-radius: var(--round-sheet) var(--round-sheet) 0 0; }
+
+.prog-heat { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; }
+.prog-heat th { padding: 0; font-weight: 500; color: var(--muted); }
+.prog-heat thead th:first-child { width: 3.5rem; }
+.prog-heat tbody th { text-align: left; font-size: 0.8125rem; white-space: nowrap; }
+.prog-heat td { padding: 0; }
+.prog-heat button { display: grid; place-items: center; width: 100%; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; }
+.prog-heat button[aria-pressed='true'] { background: var(--quiet-on-sheet); box-shadow: inset 0 0 0 2px var(--edge); }
+.prog-heat-blank { display: block; width: 4px; height: 4px; margin: 20px auto; border-radius: 50%; background: var(--line); }
+.prog-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.prog-legend li { display: flex; align-items: center; gap: 6px; }
+
+.prog-empty { display: grid; justify-items: center; gap: 14px; padding: 20px 16px; border: 2px dashed var(--line); border-radius: var(--round); text-align: center; }
+.prog-ghost { width: 100%; opacity: 0.6; }
+.prog-ghost .bm-svg { width: 90px; }
+.prog-ghost .bm-body { fill: var(--line); }
+.prog-ghost-weeks { display: grid; grid-template-columns: repeat(7, 16px); justify-content: center; gap: 10px; }
+.prog-ghost-lines { display: grid; justify-items: center; gap: 10px; }
+.prog-ghost-lines span { width: 70%; height: 12px; border-radius: 6px; background: var(--line); }
+.prog-ghost-lines span + span { width: 45%; }
+.prog-ghost-suns { display: flex; gap: 6px; }
+.prog-ghost-suns span { width: 18px; height: 18px; border-radius: 50%; border: 2px dashed var(--edge); }
 
 .prog-list > li { padding: 14px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .prog-list > li:first-child { border-top: 0; padding-top: 0; }

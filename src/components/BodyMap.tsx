@@ -46,6 +46,11 @@ function Body() {
   );
 }
 
+/** The bare silhouette, for places that only picture the map. */
+export function BodyOutline() {
+  return <svg className="bm-svg" viewBox="36 4 208 442"><Body /></svg>;
+}
+
 export function BodyMap({ selected, onSelect }: { selected: Muscle | null; onSelect: (m: Muscle | null) => void }) {
   const has = (side: Side, m: Muscle | null) => AREAS[side].some((a) => a.muscle === m);
   const [side, setSide] = useState<Side>(selected && !has('front', selected) ? 'back' : 'front');

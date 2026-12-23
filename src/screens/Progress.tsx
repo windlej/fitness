@@ -1,44 +1,55 @@
 import { useState } from 'react';
-import { today, useApp } from '../app/store';
+import { phaseOf, today, useApp } from '../app/store';
 import { MuscleBars } from '../components/MuscleBars';
 import { Button, Sheet } from '../components/ui';
+import { consistencyLine, heatWeeks } from '../domain/consistency';
 import { addDays, toISODate } from '../domain/dates';
-import { muscleBalance, notes, progressions, sessionsDone } from '../domain/stats';
+import { muscleBalance, notes, progressions } from '../domain/stats';
+import { Consistency } from './progress/Consistency';
+import { Empty } from './progress/Empty';
+import { HeatStrip } from './progress/HeatStrip';
 import { History, Paged } from './progress/History';
 import { ShareBody } from './progress/ShareBody';
-import { Suns } from './progress/Suns';
-import { countWords, dayWords } from './progress/words';
+import { Hills } from './progress/Suns';
+import { dayWords } from './progress/words';
 import './progress.css';
 
 export function Progress() {
-  const logs = useApp((s) => s.logs);
-  const decisions = useApp((s) => s.decisions);
-  const exercises = useApp((s) => s.exercises);
+  const state = useApp((s) => s);
+  const { logs, decisions, exercises, plan, position, overlay } = state;
   const [sharing, setSharing] = useState(false);
 
-  const count = sessionsDone(logs);
-  const from = addDays(today(), -27);
+  const now = today();
+  const from = addDays(now, -27);
   const recent = logs.filter((l) => toISODate(new Date(l.finishedAt)) >= from);
   const balance = muscleBalance(recent, exercises);
   const moved = progressions(decisions, exercises);
   const written = notes(logs);
   const history = [...logs].sort((a, b) => b.finishedAt.localeCompare(a.finishedAt));
+  const weeks = heatWeeks({ plan, position, overlay, logs, today: now });
+  const line = consistencyLine({ logs, phase: phaseOf(state), overlay, today: now });
 
   return (
     <main className="page prog">
       <header className="page-head">
-        <h1 className={count ? 'display' : 'title'} tabIndex={-1}>{count ? `${countWords(count)}.` : 'Your first session will show up here.'}</h1>
+        <h1 className="display" tabIndex={-1}>Progress</h1>
       </header>
-      <Suns count={count} />
+      <Consistency logs={logs} line={line} today={now} />
+      <div className="prog-sky"><Hills /></div>
 
       <div className="card prog-sheet">
-        {logs.length > 0 && <Button look="main" big wide icon="share" onClick={() => setSharing(true)}>Share with coach</Button>}
+        <section className="stack" aria-labelledby="prog-weeks">
+          <h2 className="subtitle" id="prog-weeks">{logs.length ? `Last ${weeks.length} weeks` : 'Your weeks'}</h2>
+          {logs.length
+            ? <HeatStrip weeks={weeks} />
+            : <Empty art="weeks">Your weeks will fill in here. Rest days belong on it too.</Empty>}
+        </section>
 
         <section className="stack" aria-labelledby="prog-muscles">
           <h2 className="subtitle" id="prog-muscles">Muscle balance</h2>
           {balance.some((b) => b.sets > 0)
             ? <MuscleBars data={balance} caption="Finished sets in the last 4 weeks" />
-            : <p className="muted">The areas you work will show here, from the last 4 weeks.</p>}
+            : <Empty art="body">{logs.length ? 'No sets in the last 4 weeks. They’ll show here when you’re back.' : 'Areas you work will appear here.'}</Empty>}
         </section>
 
         <section className="stack" aria-labelledby="prog-moved">
@@ -53,7 +64,14 @@ export function Progress() {
                 </li>
               )}
             </Paged>
-          ) : <p className="muted">When you change to a new version of a movement, it will be listed here.</p>}
+          ) : <Empty art="lines">When a movement gets a new version, the moment will be marked here.</Empty>}
+        </section>
+
+        <section className="stack" aria-labelledby="prog-history">
+          <h2 className="subtitle" id="prog-history">Recent sessions</h2>
+          {history.length
+            ? <History logs={history} exercises={exercises} />
+            : <Empty art="lines">Each session will be here, with how you felt and what you did.</Empty>}
         </section>
 
         <section className="stack" aria-labelledby="prog-notes">
@@ -67,15 +85,10 @@ export function Progress() {
                 </li>
               )}
             </Paged>
-          ) : <p className="muted">Anything you write after a session is kept here.</p>}
+          ) : <Empty art="lines">A few words after a session can help you notice change.</Empty>}
         </section>
 
-        <section className="stack" aria-labelledby="prog-history">
-          <h2 className="subtitle" id="prog-history">Sessions</h2>
-          {history.length
-            ? <History logs={history} exercises={exercises} />
-            : <p className="muted">Each session you do will be here, with its exercises.</p>}
-        </section>
+        {logs.length > 0 && <Button look="main" big wide icon="share" onClick={() => setSharing(true)}>Share with coach</Button>}
       </div>
 
       <Sheet open={sharing} onClose={() => setSharing(false)} title="Share with coach"><ShareBody /></Sheet>
